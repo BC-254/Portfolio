@@ -106,12 +106,12 @@ const catchphraseVariants = {
 
 
 // THE MAIN HERO SECTION
-export default function Hero() {
-  const alreadySeen = sessionStorage.getItem('portfolio-hero-seen') === 'true';
-  const [bootStep, setBootStep] = useState(alreadySeen ? bootSequence.length : 0);
-  const [isExpanded, setIsExpanded] = useState(alreadySeen);
+export default function Hero({ ready = true, initialExpanded = false }) {
+  const [bootStep, setBootStep] = useState(initialExpanded ? bootSequence.length : 0);
+  const [isExpanded, setIsExpanded] = useState(initialExpanded);
 
   useEffect(() => {
+    if (!ready) return;
     if (bootStep < bootSequence.length) {
       const timer = setTimeout(() => setBootStep(prev => prev + 1), 600);
       return () => clearTimeout(timer);
@@ -119,10 +119,11 @@ export default function Hero() {
       const expandTimer = setTimeout(() => {
         setIsExpanded(true);
         sessionStorage.setItem('portfolio-hero-seen', 'true');
+        document.cookie = 'portfolio_hero_seen=1; path=/; SameSite=Lax';
       }, 800);
       return () => clearTimeout(expandTimer);
     }
-  }, [bootStep, isExpanded]);
+  }, [ready, bootStep, isExpanded]);
 
   return (
     <div className="min-h-screen w-full bg-[#0a0f1c] flex flex-col pt-20 md:pt-0 overflow-hidden border-b border-[#c8b98c] relative selection:bg-cyan-500/30">

@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect, useCallback } from "react";
-import { BRIAN_CONTEXT, EASTER_EGGS, BOOT_SEQUENCE, OFFER_LETTER_PROMPT} from "./brianContext";
+import { EASTER_EGGS, BOOT_SEQUENCE } from "./brianContext";
 import emailjs from "@emailjs/browser";
 
 // EmailJS Configuration
@@ -125,26 +125,22 @@ function HireModal({ onClose, onSent }) {
     setErrMsg("");
     setStep("generating");
     
-    // Making the API call to Groq to generate the letter
+    // Making the API call via our server route so the Groq key stays off the client
     try {
-      const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+      const response = await fetch("/api/groq", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "Authorization": `Bearer ${import.meta.env.VITE_GROQ_API_KEY}`,
         },
         body: JSON.stringify({
-          model: "openai/gpt-oss-120b",
-          max_tokens: 900,
-          temperature: 0.4, // Ensuring a more formal and consistent output
-          messages: [{ role: "user", content: OFFER_LETTER_PROMPT(fields) }],
+          mode: "offer_letter",
+          fields,
         }),
       });
-      // Extracting the generated letter from Groq response
+      // Extracting the generated letter from server response
       const data = await response.json();
-      if (!response.ok) throw new Error(data?.error?.message || "Groq error"); // Handling API errors
-      //Optional chaining  to access the generated letter content
-      const text = data?.choices?.[0]?.message?.content || "";
+      if (!response.ok) throw new Error(data?.error || "Groq error"); // Handling API errors
+      const text = data?.text || "";
       setLetter(text.trim()); // Removing extra whitespace at the beginning or the end
       setStep("preview"); // Move to preview so user can review the letter before sending
     // Catching any errors during the generation process and showing an error message
@@ -509,50 +505,32 @@ export default function Terminal() {
   }, []);
 
 
-  // Groq API call 
-  const callGroq = useCallback(async (userInput, { isSystemPrompt = false } = {}) => {
+  // Server-side Groq API proxy call
+  const callGroq = useCallback(async (userInput, { preset = null } = {}) => {
     setIsThinking(true);
     const aiId = Date.now();
 
     try {
-      // When isSystemPrompt is true, the prompt is an internal instruction
-      // (e.g. from an easter egg) — append it to the system message so the
-      // model treats it as a directive rather than an ambiguous user question.
-      const messages = isSystemPrompt
-        ? [
-            { role: "system", content: `${BRIAN_CONTEXT}\n\nIMPORTANT TASK:\n${userInput}` },
-            { role: "user", content: "Who am I?" }
-          ]
-        : [
-            { role: "system", content: BRIAN_CONTEXT },
-            { role: "user", content: userInput }
-          ];
+      const payload = preset
+        ? { mode: "chat", preset }
+        : { mode: "chat", input: userInput };
 
-      const response = await fetch(
-        "https://api.groq.com/openai/v1/chat/completions",
-        {
-          method: "POST",
-          headers: { 
-            "Content-Type": "application/json",
-            "Authorization": `Bearer ${import.meta.env.VITE_GROQ_API_KEY}`
-         },
-          body: JSON.stringify({
-            model: "openai/gpt-oss-120b",
-            messages,
-            temperature:0.4,
-            max_tokens: 400,
-        }),
-    }
-);
-      // Handling the AI reply to JSON file 
+      const response = await fetch("/api/groq", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload),
+      });
+      // Handling the AI reply JSON
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data?.error?.message || "API error");
+        throw new Error(data?.error || "API error");
       }
-      // Extracting the text from Groqs response structure
+      // Extracting the text from server response
       const text =
-        data?.choices?.[0]?.message?.content ||
+        data?.text ||
         "I didn't catch that. Try rephrasing?";
       // Updating the state with the new AI response line and removing the thinking animation
       setIsThinking(false);
@@ -624,8 +602,7 @@ export default function Terminal() {
         }
       
     if (response.startsWith("__GROQ__:")) {
-      const prompt = response.slice("__GROQ__:".length).trim();
-      await callGroq(prompt, { isSystemPrompt: true });
+      await callGroq(null, { preset: easterKey });
       return;
     }  
     
