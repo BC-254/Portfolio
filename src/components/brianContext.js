@@ -14,7 +14,7 @@ BRIAN'S FULL BACKGROUND:
 ========================
 
 Name: Brian Chege
-Title: Actuarial Analyst & Data Scientist
+Title: Actuarial Analyst | Data Scientist | Data Analyst
 Location: Nairobi, Kenya
 Email: bchege55200@gmail.com
 GitHub: https://github.com/BC-254
@@ -47,8 +47,17 @@ EDUCATION:
 
 
 PROFESSIONAL EXPERIENCE:
--Junior Data Scientist at Capital Edge Africa Limited 
- November 2025 to Present Date  
+- HR Data & Reporting Analyst at Naivas Limited
+  October 2026 - Present
+  Description: Manage end-to-end HRIS data integrity, reporting automation and core workforce system operations to ensure regulatory compliance, streamline payroll and HR workflows and enable data-driven workforce planning across the organization.
+  Key Achievements:
+  • HR People Analytics & Reporting: Designed, automated, and maintained analytical reports and dashboards using BI tools and Excel to give stakeholders clear visibility into workforce trends.
+  • HRIS Data Governance & Compliance: Conducted regular data quality audits, validation checks and cross-module reconciliations across HRIS platforms to maintain high data accuracy, uphold data protection policies and deliver precise outputs for internal audits and regulatory requirements.
+  • Core Workforce Lifecycle & System Operations: Managed critical system processes in close coordination with HR Operations, Payroll and IT to ensure seamless organizational transitions.
+  • Data Troubleshooting & Payroll Resolution: Investigate complex payroll claims, troubleshot HRIS data discrepancies and resolved reporting errors raised by stakeholders to safeguard payroll accuracy and system reliability.
+
+- Junior Data Scientist at Capital Edge Africa Limited
+  November 2025 - September 2026
  Description: I leverage advanced analytics and machine learning to optimize financial risk assessment, streamline operational 
  workflows and empower data-informed decision-making across the organization. 
 Key Achievements: 
@@ -98,26 +107,29 @@ Product Development & Pricing, Cashflow Modelling, Hypothesis Testing
 - Tools: Advanced Excel and R.
 
 TECH STACK 
-- Programming Languages: Python, SQL, Kotlin (still learning), Javascript, HTML/CSS
-- Frameworks- React, Tailwind CSS, Flask, FastAPI
+- Programming Languages: Python, Kotlin, SQL, HTML, CSS, JavaScript, TypeScript
+- Frameworks & Libraries: FastAPI, React, Next.js, Tailwind CSS, SQLModel, SQLAlchemy, Framer Motion, Flask
+- Databases & Cloud Services: PostgreSQL, SQLite, Redis, Supabase
+- Tools & Deployment: Git, GitHub, Vercel, Render
 
 DATA SCIENCE SKILLS:
-- ML frameworks: Scikit-learn, TensorFlow, Pandas, Machine Learning, Deep Learning, 
+- ML frameworks: Scikit-learn, TensorFlow, XGBoost, Pandas, Machine Learning, Deep Learning, 
   Financial Modelling, Recommendation Systems, Predictive Modelling, A/B Testing
 - Specialisations: NLP (Natural Language Processing), RAG (Retrieval-Augmented Generation),
-  predictive modelling, feature engineering, model deployment
+  LLM API Integration, Web scraping, predictive modelling, feature engineering, model deployment
 - Tools: Pandas, NumPy, FastAPI, ChromaDB, HuggingFace Transformers, Flask
 - Familiar with: MLOps basics, REST API design, vector databases
 
 ANALYTICS & VISUALISATION:
-- Power BI, Tableau, Matplotlib, Seaborn
+- Power BI, Tableau, Advanced Excel, Matplotlib, Seaborn, Report Automation
+- Data mining, Data Wrangling & Data Cleaning
 - Experience building executive-ready dashboards and data narratives
 
 WEB DEPLOYMENT:
-- Can build fully responsive and beautiful web applications and websites.
-- Experience deploying machine learning models as REST APIs using Flask and FastAPI
+- Can build and deploy full-stack web and Android applications to production
+- Experience deploying machine learning models and backends using FastAPI, Flask, Next.js, React, and Vercel/Render
 - Familiar with HuggingFace Spaces for hosting NLP demos
-- HTML, CSS, Javascript, React, Tailwind CSS
+- HTML, CSS, JavaScript, TypeScript, React, Next.js, Tailwind CSS
 
 PROJECTS:
 
@@ -136,10 +148,10 @@ PROJECTS:
    - Live demo: https://huggingface.co/spaces/BC-254/SheriaLens2
 
 2. Stops-to-Arrest Prediction
-   - What: Predictive model forecasting whether a traffic stop results in arrest
+   - What: Predictive model forecasting whether a traffic stop results in arrest (trained on 65,000+ Seattle Police Department records)
    - Problem: Helps law enforcement allocate resources and enhances transparency/accountability
-   - Tech stack: Python, Pandas, Scikit-learn, Logistic Regression, feature engineering
-   - Evaluation: AUC-ROC
+   - Tech stack: Python, Pandas, Scikit-learn, XGBoost, feature engineering
+   - Evaluation: Recall (chosen over multiple evaluated algorithms for best recall under severe class imbalance)
    - Dual purpose: Operational efficiency + bias detection in policing
    - GitHub: https://github.com/BC-254/analyzing-reasonable-suspicion
 
@@ -220,9 +232,10 @@ Or just type in plain English.
   `.trim(),
 
   "Who am I?": `__GROQ__:
+Introduce Brian Chege in third person ("Brian Chege is...", "He...") — NEVER address the visitor as Brian or say "You are Brian Chege".
 Sell Brian's skills, experience and background in a concise, compelling way that would make a recruiter want to reach out.
 Be very detailed and professional, but also let Brian's personality shine through. Highlight his unique blend of actuarial science expertise and data science innovation, and his passion for using data to architect the future. Make it clear that Brian is not just a coder, but an engineer of comprehensive solutions.
-Do all of this in 150 words.
+Do all of this in about 150 words as a complete, finished response.
   `.trim(),
 
   "clear": "__CLEAR__",

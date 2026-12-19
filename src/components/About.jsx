@@ -460,9 +460,9 @@ function TechSection() {
       accent: "#38bdf8",
       skills: [
         { name: "Kotlin", detail: "Building intelligent, native Android applications." },
-        { name: "SQL & Databases", detail: "Complex querying, data warehousing, and ETL processes." },
-        { name: "Version Control", detail: "Git, GitHub, and CI/CD pipelines." },
-        { name: "Web Technologies", detail: "HTML5, CSS3, JavaScript for web interfaces." },
+        { name: "Databases & ORMs", detail: "SQL, PostgreSQL, SQLite, Redis, Supabase, SQLModel, SQLAlchemy, and ETL." },
+        { name: "Tools & Deployment", detail: "Git, GitHub, Vercel, Render, and CI/CD pipelines." },
+        { name: "Web & API Stack", detail: "React, Next.js, TypeScript, Tailwind CSS, FastAPI, HTML5, CSS3, and JavaScript." },
       ],
     },
     {

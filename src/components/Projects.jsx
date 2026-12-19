@@ -23,7 +23,7 @@ const PROJECTS = [
     tagline: "Predictive Policing Bias Classifier",
     description:
       "This project develops a predictive model that accurately forecasts whether a traffic stop will result in an arrest. It assists law enforcement agencies in making informed decisions during traffic stops hence ensuring that adequate resources have been allocated effectively and that officers are better prepared for potential outcomes. Nonetheless, the model also seeks to enhance transparency and accountability within law enforcement by providing insights into the factors that influence arrest decisions.",
-    skills: ["Machine Learning", "Pandas", "Feature Engineering", "Scikit-learn", "Logistic Regression", "AUC-ROC"],
+    skills: ["Machine Learning", "Pandas", "Feature Engineering", "Scikit-learn", "XGBoost", "Recall"],
     github: "https://github.com/BC-254/analyzing-reasonable-suspicion",
     //{live: "Undefined",}
     comingSoon: true,

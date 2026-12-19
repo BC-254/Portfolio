@@ -25,9 +25,9 @@ export async function loader({ request }) {
 
 export function meta() {
   return buildSeoMeta({
-    title: 'Actuarial Data Scientist & ML Engineer',
+    title: 'Actuarial Analyst & AI/ML Engineer',
     description:
-      'Actuarial Data Scientist and ML Engineer in Nairobi, Kenya. Building intelligent applications across analytics, NLP, AI and web development.',
+      'Actuarial Analyst and AI/ML Engineer in Nairobi, Kenya. Building intelligent applications across analytics, NLP, AI and web development.',
     image: 'https://brianchege.com/og/home.png',
     url: 'https://brianchege.com',
     schema: {
@@ -35,7 +35,7 @@ export function meta() {
       '@type': 'Person',
       name: 'Brian Chege',
       url: 'https://brianchege.com',
-      jobTitle: 'Actuarial Data Scientist & Machine Learning Engineer',
+      jobTitle: 'Actuarial Analyst & AI/ML Engineer',
       sameAs: ['https://linkedin.com/in/bchege', 'https://github.com/BC-254'],
     },
   });

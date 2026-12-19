@@ -121,9 +121,9 @@ export async function action({ request }) {
         const text = await callGroqUpstream(apiKey, {
           messages: [
             { role: 'system', content: `${BRIAN_CONTEXT}\n\nIMPORTANT TASK:\n${directive}` },
-            { role: 'user', content: presetKey },
+            { role: 'user', content: 'Introduce Brian Chege and summarize his background, skills, and experience.' },
           ],
-          max_tokens: 400,
+          max_tokens: 700,
         });
         return jsonResponse({ text });
       }
