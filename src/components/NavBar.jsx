@@ -1,5 +1,5 @@
 import React, {useState, useEffect} from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router';
 import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
 import { Menu, X, Home, User, Code2, Briefcase, Mail, Scale} from 'lucide-react'; 
 

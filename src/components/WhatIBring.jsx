@@ -31,7 +31,7 @@ const SKILLS = [
     rgb:         '240, 146, 43',
     ambientBg:   '#160900',
     description: 'Numbers only matter when people understand them. I craft data narratives through interactive dashboards, layered visualisations and executive-ready reports that bridge technical depth and strategic clarity. Whether presenting model outputs to non-technical stakeholders or building live analytics tools, insight always reaches the people who need it. I am also adept at building and deploying web applications to production, ensuring that data-driven insights are accessible and actionable for decision-makers.',
-    tools:       ['Power BI', 'Tableau', 'Plotly', 'SQL', 'Matplotlib', 'Seaborn', 'HTML', 'CSS', 'JavaScript', 'Streamlit', 'Flask'],
+    tools:       ['Power BI', 'Tableau', 'Advanced Excel', 'Report Automation', 'Plotly', 'SQL', 'Matplotlib', 'Seaborn', 'React', 'Next.js', 'FastAPI', 'Tailwind CSS', 'HTML', 'CSS', 'JavaScript', 'Streamlit', 'Flask'],
   },
 ];
 

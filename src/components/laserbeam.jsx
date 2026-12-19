@@ -1,3 +1,4 @@
+import { useSyncExternalStore } from 'react';
 import { motion } from 'framer-motion';
 
 // Actuarial symbols that burst outward from the spike point.
@@ -12,9 +13,19 @@ const BURST_CONFIG = ALL_SYMBOLS.map((symbol, i) => ({
 // The EKG SVG path.
 const EKG_PATH = "M40 0 L40 360 L40 380 L15 410 L65 450 L40 480 L40 900";
 
+function subscribeResize(callback) {
+  window.addEventListener('resize', callback);
+  return () => window.removeEventListener('resize', callback);
+}
+
 export default function LaserSeam() {
-  // Detect mobile to halve the symbol count; keeps burst readable on small screens.
-  const isMobile = typeof window !== 'undefined' && window.innerWidth < 480;
+  // Detect mobile without SSR/hydration mismatch.
+  const isMobile = useSyncExternalStore(
+    subscribeResize,
+    () => window.innerWidth < 480,
+    () => false
+  );
+
   const symbols = isMobile ? BURST_CONFIG.filter((_, i) => i % 2 === 0) : BURST_CONFIG;
 
   return (

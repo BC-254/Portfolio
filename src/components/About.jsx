@@ -3,7 +3,6 @@ import { motion } from "framer-motion";
 import NavBar from "./NavBar";
 import profilePic from '../assets/Profile_Photo.png';
 import { Code2, Gamepad2, PenTool, Compass } from "lucide-react";
-import Seo from '../components/Seo';
 
 
 // Scroll-reveal animation
@@ -461,9 +460,9 @@ function TechSection() {
       accent: "#38bdf8",
       skills: [
         { name: "Kotlin", detail: "Building intelligent, native Android applications." },
-        { name: "SQL & Databases", detail: "Complex querying, data warehousing, and ETL processes." },
-        { name: "Version Control", detail: "Git, GitHub, and CI/CD pipelines." },
-        { name: "Web Technologies", detail: "HTML5, CSS3, JavaScript for web interfaces." },
+        { name: "Databases & ORMs", detail: "SQL, PostgreSQL, SQLite, Redis, Supabase, SQLModel, SQLAlchemy, and ETL." },
+        { name: "Tools & Deployment", detail: "Git, GitHub, Vercel, Render, and CI/CD pipelines." },
+        { name: "Web & API Stack", detail: "React, Next.js, TypeScript, Tailwind CSS, FastAPI, HTML5, CSS3, and JavaScript." },
       ],
     },
     {
@@ -914,23 +913,6 @@ export default function AboutPage() {
       transition={{ duration: 0.5, ease: "easeOut" }}
       className="min-h-screen"
     >
-      <Seo
-        title="About"
-        description="Learn more about my background, education, and technical ecosystem."
-        image="https://brianchege.com/og/about.png"
-        url="https://brianchege.com/about"
-        schema={{
-          "@context": "https://schema.org/",
-          "@type": "Person",
-          "name": "Brian Chege",
-          "url": "https://brianchege.com/about",
-          "jobTitle": "Actuarial Data Scientist & Machine Learning Engineer",
-          "sameAs": [
-            "https://linkedin.com/in/bchege",
-            "https://github.com/BC-254"
-          ]
-        }}
-      />
       <ScrollProgress />
       <NavBar topOffset={36} />
       <main>

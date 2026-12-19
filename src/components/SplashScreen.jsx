@@ -113,6 +113,7 @@ export default function SplashScreen({ onInitialize }) {
   useEffect(() => {
     if (!isUnlocking) return;
     sessionStorage.setItem('portfolio-boot-seen', 'true');
+    document.cookie = 'portfolio_boot_seen=1; path=/; SameSite=Lax';
     const timer = setTimeout(() => {
       onInitialize();
     }, 2600);
